@@ -5,7 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"strings"
+	// "strings"
+	"todoapp/pkg/utils"
 )
 
 func RunCLI() {
@@ -22,7 +23,7 @@ func RunCLI() {
 		fmt.Print("Choice: ")
 
 		choiceLine, _ := reader.ReadString('\n')
-		choiceLine = strings.TrimSpace(choiceLine)
+		choiceLine = utils.CleanInput(choiceLine)
 		choice, err := strconv.Atoi(choiceLine)
 
 		if err != nil {
@@ -34,7 +35,8 @@ func RunCLI() {
 		case 1:
 			fmt.Println("Enter task")
 			title, _ := reader.ReadString('\n')
-			title = strings.TrimSpace(title)
+			// title = strings.TrimSpace(title)
+			title = utils.CleanInput(title)
 			service.AddTask(title)
 
 		case 2:
@@ -43,14 +45,14 @@ func RunCLI() {
 		case 3:
 			fmt.Print("Enter number of task to mark done")
 			idLine, _ := reader.ReadString('\n')
-			idLine = strings.TrimSpace(idLine)
+			idLine = utils.CleanInput(idLine)
 			id, _ := strconv.Atoi(idLine)
 			service.MarkDone(id)
 
 		case 4:
 			fmt.Println("Enter number of task to delete")
 			idLine, _ := reader.ReadString('\n')
-			idLine = strings.TrimSpace(idLine)
+			idLine = utils.CleanInput(idLine)
 			id, _ := strconv.Atoi(idLine)
 			service.DeleteTask(id)
 
